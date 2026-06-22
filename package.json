@@ -1,0 +1,18 @@
+{
+  "name": "simple-tier-list",
+  "version": "1.0.0",
+  "description": "A simple drag-and-drop tier list builder",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "html-to-image": "^1.11.13",
+    "sortablejs": "^1.15.6"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

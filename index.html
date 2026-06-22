@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple Tier List</title>
+  </head>
+  <body>
+    <header class="app-header">
+      <h1 contenteditable="true" id="title" spellcheck="false">My Tier List</h1>
+      <div class="toolbar">
+        <label class="btn" title="Add image files from your computer">
+          Add Images
+          <input type="file" id="file-input" accept="image/*" multiple hidden />
+        </label>
+        <label class="btn" title="Load a tier list template (.json)">
+          Import JSON
+          <input type="file" id="import-input" accept="application/json,.json" hidden />
+        </label>
+        <button class="btn" id="export-json">Export JSON</button>
+        <button class="btn btn-primary" id="export-png">Export PNG</button>
+        <button class="btn btn-danger" id="reset">Reset</button>
+      </div>
+    </header>
+
+    <main>
+      <div id="tier-list" class="tier-list"></div>
+
+      <section class="pool-section">
+        <div class="pool-header">
+          <span>Unranked</span>
+          <span class="hint">Drag images onto a tier · drop image files anywhere below</span>
+        </div>
+        <div id="pool" class="pool" data-tier="pool"></div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
