@@ -21,6 +21,7 @@ const els = {
   pool: document.getElementById("pool"),
   fileInput: document.getElementById("file-input"),
   importInput: document.getElementById("import-input"),
+  toggleTitles: document.getElementById("toggle-titles"),
 };
 
 /* ------------------------------------------------------------------ *
@@ -197,7 +198,8 @@ function buildState() {
 
   return {
     version: 1,
-    title: els.title.textContent.trim(),
+    title: els.title.value.trim(),
+    showTitles: els.toggleTitles.checked,
     tiers,
     placements, // array aligned with tiers: items in each tier
     pool: readItems(els.pool),
@@ -205,7 +207,8 @@ function buildState() {
 }
 
 function applyState(state) {
-  els.title.textContent = state.title || "My Tier List";
+  els.title.value = state.title || "My Tier List";
+  setShowTitles(state.showTitles !== false); // default on
   const tiers = state.tiers?.length ? state.tiers : DEFAULT_TIERS;
   const zones = renderTiers(tiers);
 
@@ -293,7 +296,7 @@ async function exportPng() {
     });
     const res = await fetch(dataUrl);
     const blob = await res.blob();
-    downloadBlob(blob, slugify(els.title.textContent) + ".png");
+    downloadBlob(blob, slugify(els.title.value) + ".png");
   } catch (err) {
     alert("Couldn't export the image. See the console for details.");
     console.error(err);
@@ -303,6 +306,11 @@ async function exportPng() {
 /* ------------------------------------------------------------------ *
  * Helpers
  * ------------------------------------------------------------------ */
+
+function setShowTitles(on) {
+  els.toggleTitles.checked = on;
+  document.body.classList.toggle("hide-titles", !on);
+}
 
 function downloadBlob(blob, filename) {
   const url = URL.createObjectURL(blob);
@@ -338,7 +346,11 @@ els.importInput.addEventListener("change", (e) => {
 
 document.getElementById("export-json").addEventListener("click", exportJson);
 document.getElementById("export-png").addEventListener("click", exportPng);
-els.title.addEventListener("blur", save);
+els.title.addEventListener("input", save);
+els.toggleTitles.addEventListener("change", () => {
+  setShowTitles(els.toggleTitles.checked);
+  save();
+});
 
 document.getElementById("reset").addEventListener("click", () => {
   if (confirm("Clear all images and reset tiers? This can't be undone.")) {

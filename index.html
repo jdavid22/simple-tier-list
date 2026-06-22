@@ -7,8 +7,21 @@
   </head>
   <body>
     <header class="app-header">
-      <h1 contenteditable="true" id="title" spellcheck="false">My Tier List</h1>
+      <label class="title-field">
+        <span class="title-label">Tier list name</span>
+        <input
+          type="text"
+          id="title"
+          spellcheck="false"
+          placeholder="Untitled tier list"
+          value="My Tier List"
+        />
+      </label>
       <div class="toolbar">
+        <label class="check" title="Show or hide the name label under each image">
+          <input type="checkbox" id="toggle-titles" checked />
+          Show titles
+        </label>
         <label class="btn" title="Add image files from your computer">
           Add Images
           <input type="file" id="file-input" accept="image/*" multiple hidden />
