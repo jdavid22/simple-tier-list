@@ -291,6 +291,25 @@ body.hide-titles .item-name {
   color: var(--muted);
 }
 
+/* ---- Footer credit ---- */
+.credit {
+  margin-top: 32px;
+  padding-bottom: 24px;
+  text-align: center;
+}
+
+.credit a {
+  font-size: 12px;
+  font-weight: 600;
+  color: #5c5c5c;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.credit a:hover {
+  color: var(--muted);
+}
+
 .empty-pool {
   color: var(--muted);
   font-size: 13px;
